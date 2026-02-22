@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-5">
+    <a href="{% url 'student_list' %}" class="btn btn-white btn-sm rounded-circle shadow-sm me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+    <div>
+        <h1 class="fw-800 mb-0" style="letter-spacing: -1px;">Asset Dossier</h1>
+        <p class="text-muted fw-600 mb-0">Detailed profile analysis for {{ student.name }}</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-lg text-center p-5 h-100" style="border-radius: 32px;">
+            <div class="mb-4 position-relative d-inline-block mx-auto">
+                <div class="rounded-circle bg-gradient-primary mx-auto d-flex align-items-center justify-content-center text-white shadow-lg" style="width: 120px; height: 120px; font-size: 3.5rem; font-weight: 800; border: 4px solid white;">
+                    {{ student.name|first }}
+                </div>
+                <div class="position-absolute bottom-0 end-0 bg-success border border-white border-4 rounded-circle" style="width: 25px; height: 25px;"></div>
+            </div>
+            <h2 class="fw-800 mb-1" style="letter-spacing: -0.5px;">{{ student.name }}</h2>
+            <p class="text-muted fw-700 mb-4">{{ student.register_number }}</p>
+            
+            <div class="mb-5">
+                <span class="badge-pill-custom {% if student.status == 'Active' %}bg-success text-white{% else %}bg-secondary text-white{% endif %} px-4 py-2 fs-6 shadow-sm">
+                    {{ student.status|upper }}
+                </span>
+            </div>
+            
+            <hr class="my-4 opacity-10">
+            
+            <div class="text-start">
+                <div class="mb-4 p-3 bg-light rounded-4">
+                    <label class="text-muted small text-uppercase fw-800 tracking-wider mb-1">Department</label>
+                    <div class="fw-800 text-dark">{{ student.department }}</div>
+                </div>
+                <div class="mb-4 p-3 bg-light rounded-4">
+                    <label class="text-muted small text-uppercase fw-800 tracking-wider mb-1">Course Stream</label>
+                    <div class="fw-800 text-dark">{{ student.course }}</div>
+                </div>
+                <div class="mb-4 p-3 bg-light rounded-4">
+                    <label class="text-muted small text-uppercase fw-800 tracking-wider mb-1">Academic Batch</label>
+                    <div class="fw-800 text-dark">{{ student.batch }}</div>
+                </div>
+                <div class="mb-0 p-3 bg-light rounded-4">
+                    <label class="text-muted small text-uppercase fw-800 tracking-wider mb-1">Communication Channel</label>
+                    <div class="fw-800 text-dark small">{{ student.email }}</div>
+                </div>
+            </div>
+            
+            {% if user.is_authenticated %}
+            <div class="mt-5 d-grid gap-3">
+                <a href="{% url 'student_update' student.pk %}" class="btn btn-modern btn-modern-primary py-3">
+                    <i class="fas fa-fingerprint me-2"></i>Edit Profile
+                </a>
+                <a href="{% url 'student_delete' student.pk %}" class="btn btn-light btn-modern py-3 border text-danger">
+                    <i class="fas fa-trash-alt me-2"></i>Delete Entry
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-lg h-100" style="border-radius: 32px;">
+            <div class="card-header bg-white border-0 p-5 d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="fw-800 mb-1">Achievement Portfolio</h4>
+                    <p class="text-muted small fw-600 mb-0">Verified performance records and awards</p>
+                </div>
+                {% if user.is_authenticated %}
+                <a href="{% url 'achievement_create' %}?student={{ student.pk }}" class="btn btn-dark btn-modern rounded-pill px-4">
+                    <i class="fas fa-plus me-2"></i>New Award
+                </a>
+                {% endif %}
+            </div>
+            <div class="card-body p-5 pt-0">
+                {% for achievement in student.achievements.all %}
+                <div class="p-4 mb-4 border-0 rounded-4 bg-light position-relative overflow-hidden transition-all hover-shadow">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-3 fw-800 small mb-2">{{ achievement.category.name|upper }}</span>
+                            <h5 class="fw-800 mt-2">{{ achievement.title }}</h5>
+                        </div>
+                        <div class="text-muted small fw-800"><i class="far fa-calendar me-1"></i> {{ achievement.date|date:"M d, Y" }}</div>
+                    </div>
+                    <p class="text-muted fw-600 mb-4">{{ achievement.description }}</p>
+                    
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge-pill-custom {% if achievement.status == 'Approved' %}bg-success-subtle text-success{% elif achievement.status == 'Rejected' %}bg-danger-subtle text-danger{% else %}bg-warning-subtle text-warning{% endif %}">
+                            {{ achievement.status }}
+                        </span>
+                        
+                        {% if user.is_authenticated %}
+                        <div class="btn-group bg-white rounded-3 shadow-sm p-1">
+                            {% if achievement.status == 'Pending' %}
+                            <a href="{% url 'achievement_approve' achievement.pk %}" class="btn btn-sm btn-white text-success border-0" title="Approve"><i class="fas fa-check-circle"></i></a>
+                            <a href="{% url 'achievement_reject' achievement.pk %}" class="btn btn-sm btn-white text-danger border-0" title="Reject"><i class="fas fa-times-circle"></i></a>
+                            {% endif %}
+                            <a href="{% url 'achievement_update' achievement.pk %}" class="btn btn-sm btn-white text-secondary border-0" title="Edit"><i class="fas fa-edit"></i></a>
+                            <a href="{% url 'achievement_delete' achievement.pk %}" class="btn btn-sm btn-white text-danger border-0" title="Delete"><i class="fas fa-trash"></i></a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center py-5">
+                    <div class="bg-light rounded-circle d-inline-flex p-5 mb-4">
+                        <i class="fas fa-trophy fa-4x text-muted opacity-25"></i>
+                    </div>
+                    <h5 class="text-muted fw-800">No achievements recorded</h5>
+                    <p class="text-muted fw-600">This asset has no public performance data yet.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

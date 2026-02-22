@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-2xl p-4" style="border-radius: 40px;">
+            <div class="card-body text-center p-5">
+                <div class="bg-danger bg-opacity-10 text-danger d-inline-flex align-items-center justify-content-center rounded-circle mb-4" style="width: 100px; height: 100px;">
+                    <i class="fas fa-exclamation-triangle fa-3x"></i>
+                </div>
+                <h1 class="fw-800 mb-3" style="letter-spacing: -1px;">Decommission Asset?</h1>
+                <p class="text-muted fw-600 mb-4 fs-5">You are about to permanently remove <span class="text-dark fw-800">{{ object.name }}</span> from the global directory.</p>
+                
+                <div class="alert alert-danger border-0 rounded-4 p-4 mb-5 text-start">
+                    <div class="d-flex">
+                        <i class="fas fa-circle-info mt-1 me-3"></i>
+                        <div>
+                            <p class="mb-0 fw-800 small text-uppercase tracking-wider">Critical Warning</p>
+                            <p class="mb-0 small fw-600">This protocol is irreversible. All associated performance data and achievements will be purged from the system.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-modern py-3 shadow-lg" style="background: #dc3545; color: white;">
+                            <i class="fas fa-trash-alt me-2"></i> Execute Deletion
+                        </button>
+                        <a href="{% url 'student_list' %}" class="btn btn-light btn-modern py-3 border">
+                            Abort and Return
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .shadow-2xl {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
+</style>
+{% endblock %}

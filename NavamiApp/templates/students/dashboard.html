@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-5">
+    <div>
+        <h1 class="fw-800 mb-1" style="letter-spacing: -1.5px;">Command Center</h1>
+        <p class="text-muted fw-500">Real-time intelligence and fleet status</p>
+    </div>
+    <div class="d-none d-md-block">
+        <div class="badge bg-white text-dark shadow-sm px-3 py-2 rounded-pill fw-bold border">
+            <i class="far fa-calendar-alt me-2 text-primary"></i> 16 FEB 2026
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card stat-card bg-gradient-primary border-0 h-100 text-white shadow-lg">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="mb-1 fw-600 opacity-75 text-uppercase small">Total Enrolled</p>
+                    <h2 class="display-5 fw-800 mb-0">{{ total_students }}</h2>
+                </div>
+                <div class="bg-white bg-opacity-20 p-3 rounded-4">
+                    <i class="fas fa-users-gear fa-2x"></i>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-top border-white border-opacity-10 small fw-bold">
+                <i class="fas fa-chart-line me-2"></i> +12% from last month
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card bg-gradient-success border-0 h-100 text-white shadow-lg">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="mb-1 fw-600 opacity-75 text-uppercase small">Active Status</p>
+                    <h2 class="display-5 fw-800 mb-0">{{ active_students }}</h2>
+                </div>
+                <div class="bg-white bg-opacity-20 p-3 rounded-4">
+                    <i class="fas fa-user-check fa-2x"></i>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-top border-white border-opacity-10 small fw-bold">
+                <i class="fas fa-shield-halved me-2"></i> Operational Stability
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card bg-gradient-danger border-0 h-100 text-white shadow-lg">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <p class="mb-1 fw-600 opacity-75 text-uppercase small">Excellence Awards</p>
+                    <h2 class="display-5 fw-800 mb-0">{{ total_achievements }}</h2>
+                </div>
+                <div class="bg-white bg-opacity-20 p-3 rounded-4">
+                    <i class="fas fa-award fa-2x"></i>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-top border-white border-opacity-10 small fw-bold">
+                <i class="fas fa-fire me-2"></i> Top Performance Tier
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                <h5 class="fw-800 mb-0">Recent Excellence Records</h5>
+                <a href="{% url 'student_list' %}" class="btn btn-sm btn-light rounded-pill px-3 fw-bold">View All</a>
+            </div>
+            <div class="card-body px-4 pb-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr class="text-muted small text-uppercase fw-bold">
+                                <th class="border-0">Operator</th>
+                                <th class="border-0">Achievement</th>
+                                <th class="border-0">Classification</th>
+                                <th class="border-0">Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for achievement in recent_achievements %}
+                            <tr>
+                                <td class="border-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center me-3 fw-bold text-primary shadow-sm" style="width: 42px; height: 42px; border: 2px solid white;">
+                                            {{ achievement.student.name|first }}
+                                        </div>
+                                        <div class="fw-bold">{{ achievement.student.name }}</div>
+                                    </div>
+                                </td>
+                                <td class="border-0 fw-600">{{ achievement.title }}</td>
+                                <td class="border-0">
+                                    <span class="badge-pill-custom {% if achievement.status == 'Approved' %}bg-success-subtle text-success{% elif achievement.status == 'Rejected' %}bg-danger-subtle text-danger{% else %}bg-warning-subtle text-warning{% endif %}">
+                                        {{ achievement.status }}
+                                    </span>
+                                </td>
+                                <td class="border-0 text-muted small fw-600">{{ achievement.date|date:"M d, Y" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="text-muted opacity-50 mb-3"><i class="fas fa-box-open fa-3x"></i></div>
+                                    <p class="text-muted fw-bold">No intelligence data available.</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 mb-4">
+        <div class="card border-0 shadow-sm overflow-hidden">
+            <div class="card-body p-5 text-center position-relative">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary opacity-5" style="z-index: 0;"></div>
+                <div style="position: relative; z-index: 1;">
+                    <div class="mb-4">
+                        <div class="bg-primary bg-opacity-10 d-inline-flex p-4 rounded-circle mb-3">
+                            <i class="fas fa-bolt-lightning fa-3x text-primary"></i>
+                        </div>
+                    </div>
+                    <h4 class="fw-800">Quick Access</h4>
+                    <p class="text-muted fw-500 mb-4">Execute system commands and manage database entries.</p>
+                    <div class="d-grid gap-3">
+                        <a href="{% url 'student_create' %}" class="btn btn-modern btn-modern-primary py-3">
+                            <i class="fas fa-user-plus me-2"></i>New Operator
+                        </a>
+                        <a href="{% url 'student_list' %}" class="btn btn-light btn-modern py-3 shadow-sm">
+                            <i class="fas fa-database me-2"></i>Global Records
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

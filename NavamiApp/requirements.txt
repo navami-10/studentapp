@@ -1,0 +1,6 @@
+Django>=5.0
+mysqlclient
+Pillow
+Faker
+pymongo
+cryptography
